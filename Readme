@@ -1,201 +1,32 @@
-# 🍽️ Cozinha Chef — Sistema Inteligente de Gestão de Pedidos para Restaurantes
+# Cozinha Chef
 
-O **Cozinha Chef** é um sistema completo desenvolvido para automatizar e organizar o fluxo de pedidos em restaurantes.  
-Seu objetivo é tornar o atendimento mais rápido, reduzir erros, eliminar papel e integrar garçom, cozinha e caixa em um único sistema.
+Protótipo educacional do fluxo de pedidos para restaurantes. A demonstração local cria um pedido fictício, acompanha o preparo e calcula o valor de duas unidades de sanduíche e um suco.
 
-O projeto é ideal para restaurantes, bares e estabelecimentos que desejam modernizar o atendimento e aumentar a eficiência operacional.
+## Executar a demonstração
 
----
+Com Python 3.10 ou superior, na raiz do repositório:
 
-## 🚀 Objetivo do Sistema
+```sh
+python main.py
+python -m unittest discover -s tests -v
+```
 
-O Cozinha Chef foi criado para resolver três problemas comuns em restaurantes:
+A demonstração usa apenas a biblioteca padrão. Saída esperada:
 
-1. **Demora ou falhas na comunicação entre garçom e cozinha**  
-2. **Desorganização no controle de pedidos e mesas**  
-3. **Dificuldade na hora de fechar a conta no caixa**
+```text
+Mesa 7: recebido
+em preparo
+pronto
+entregue
+Total: R$ 33,30
+```
 
-Com este sistema, todo o fluxo é digital, simples e automatizado.
+## Estrutura e limites
 
----
+- `main.py`: ponto de entrada com exemplo fictício. Nenhum arquivo é gravado.
+- `modules/pedidos/service.py`: validação de mesa e itens, cálculo em centavos inteiros e transições de estado.
+- `tests/test_pedidos.py`: testes das regras e da demonstração.
 
-## 🏛️ Como o sistema funciona
+Os demais diretórios são a estrutura inicial. Cardápio editável, painel de cozinha em tempo real, API, persistência, autenticação e pagamentos não estão implementados. O próximo incremento sugerido é cadastro local de cardápio para reutilizar itens na criação de pedidos. O protótipo não deve ser usado para cobrar clientes.
 
-O projeto é dividido em **quatro módulos principais**, cada um responsável por uma parte do restaurante.
-
----
-
-## 🔹 1. Aplicativo do Garçom / Autoatendimento
-Aqui o pedido é criado.
-
-- O garçom (ou o cliente em um tablet na mesa) visualiza o cardápio.
-- Seleciona os itens e envia o pedido para a cozinha.
-- O sistema registra automaticamente a mesa e o horário do pedido.
-
-**Funções:**
-- Listagem do cardápio por categorias
-- Seleção de itens e adicionais
-- Envio do pedido direto para o backend
-- Histórico de pedidos da mesa
-
----
-
-## 🔹 2. Painel da Cozinha (KDS — Kitchen Display System)
-A cozinha recebe os pedidos **em ordem de chegada** e com atualização em tempo real.
-
-**Funções:**
-- Exibir pedidos pendentes
-- Mostrar itens, quantidades e observações
-- Atualizar status (`Recebido → Em preparo → Pronto`)
-- Notificar o garçom quando o prato estiver pronto
-
----
-
-## 🔹 3. Sistema Central (Backend)
-É o “cérebro” do Cozinha Chef.
-
-Ele fica responsável por:
-- Gerenciar pedidos e mesas
-- Enviar e atualizar o status no sistema
-- Controlar o cardápio de cada restaurante
-- Registrar tudo no banco de dados
-- Enviar dados para o painel do caixa
-
-O backend será desenvolvido em **Python + FastAPI**, com arquitetura modular e escalável.
-
----
-
-## 🔹 4. Painel do Caixa
-Quando o cliente pedir a conta, o caixa já tem tudo registrado automaticamente.
-
-**Funções:**
-- Listar pedidos concluídos
-- Exibir total da mesa
-- Registrar pagamento (pix, crédito, débito, dinheiro)
-- Finalizar atendimento
-- Fechar comanda e limpar status da mesa
-
----
-
-# 🧱 Arquitetura do Projeto
-
-O projeto segue uma arquitetura profissional e organizada, dividida em camadas:
-
-cozinha_chef/
-│
-├── main.py # Ponto inicial da API FastAPI
-│
-├── app/
-│ ├── routers/ # Endpoints da API
-│ ├── schemas/ # Estrutura e validação dos dados
-│ ├── services/ # Regras de negócio
-│ └── utils/ # Funções auxiliares
-│
-├── core/ # Configurações gerais da aplicação
-│
-├── modules/ # Módulos de cada área (cardápio, pedidos, cozinha, caixa)
-│
-├── database/
-│ ├── connection.py # Conexão com banco (SQLAlchemy)
-│ └── models/ # Tabelas do banco de dados
-│
-└── tests/ # Testes automatizados
-
-yaml
-Copiar código
-
-Essa estrutura permite:
-- Escalabilidade  
-- Manutenção facilitada  
-- Múltiplos restaurantes utilizando o sistema  
-- Crescimento modular  
-
----
-
-# 📦 Tecnologias Utilizadas
-
-- **Python 3.10+**
-- **FastAPI**
-- **SQLAlchemy**
-- **Pydantic**
-- **Uvicorn**
-- **Banco de dados (PostgreSQL ou SQLite durante desenvolvimento)**
-
----
-
-# 🧰 Funcionalidades Principais
-
-### ✔ Cadastro e edição de cardápio  
-Cada restaurante pode criar suas próprias categorias, itens, preços e adicionais.
-
-### ✔ Criação de pedidos por mesa  
-Esperando reduzir erros de anotação e comunicação.
-
-### ✔ Painel da cozinha em tempo real  
-Pedidos organizados e exibidos por ordem de chegada.
-
-### ✔ Controle de status  
-Cada pedido passa por:
-- Recebido
-- Em preparo
-- Pronto
-- Entregue
-
-### ✔ Fechamento automático no caixa  
-Nada de somar manualmente — o sistema calcula tudo.
-
----
-
-# 📈 Benefícios do Cozinha Chef
-
-- Reduz o tempo de atendimento  
-- Evita erros de comunicação  
-- Organiza fluxo de trabalho da cozinha  
-- Melhora a experiência do cliente  
-- Automatiza o fechamento da conta  
-- Ajuda no controle interno do restaurante  
-
----
-
-# 🔧 Como rodar o projeto (modo desenvolvimento)
-
-1. **Criar e ativar ambiente virtual**
-python -m venv venv
-venv\Scripts\activate # Windows
-
-markdown
-Copiar código
-
-2. **Instalar dependências**
-pip install -r requirements.txt
-
-markdown
-Copiar código
-
-3. **Rodar o backend**
-uvicorn main:app --reload
-
-markdown
-Copiar código
-
-4. Acessar documentação automática:
-http://127.0.0.1:8000/docs
-
-yaml
-Copiar código
-
----
-
-# 🧭 Status do Projeto
-
-🔨 Em desenvolvimento  
-🚀 Próximo passo: Implementar módulo **Restaurante e Cardápio**
-
----
-
-# 👤 Autor
-
-**Vinicius Lima**  
-Desenvolvimento de Sistemas | Análise de Dados | Projetos Reais para Portfólio
-
----
+Autor: Vinicius Lima.
